@@ -49,11 +49,11 @@ Router::get('/inicia-sesion', function () use ($authController) {
     return $authController->loginShow();
 });
 Router::post('/inicia-sesion', fn() => $authController->login());
-/* Router::get('/registrarse', function () use ($authController) {
+Router::get('/registrarse', function () use ($authController) {
     GuestMiddleware::handle();
     return $authController->registerShow();
 });
-Router::post('/registrarse', fn() => $authController->register()); */
+Router::post('/registrarse', fn() => $authController->register()); 
 Router::get('/:userEmail/verificar-correo', function ($userEmail) use ($authController) {
     GuestMiddleware::handle();
     return $authController->verificadorShow($userEmail);
