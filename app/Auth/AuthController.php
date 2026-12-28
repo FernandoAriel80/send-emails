@@ -666,7 +666,7 @@ class AuthController extends Controller
 
                 if ($key === 'name') {
                     $value = trim($value);
-                    if (!Validator::name($value)) {
+                    if (!Validator::alphaSpace($value)) {
                         $errors[$key] = "El nombre debe ser solo letras.";
                     }
 
