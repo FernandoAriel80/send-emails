@@ -1,0 +1,13 @@
+{
+    "require": {
+        "php": ">=8.5",
+        "phpmailer/phpmailer": "^7.2",
+        "monolog/monolog": "^3.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Utils\\": "Utils/"
+        }
+    }
+}

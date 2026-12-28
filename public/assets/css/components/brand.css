@@ -1,0 +1,43 @@
+/* ---- Marca / Logo en vistas de auth ---- */
+.auth-brand-container {
+    display: flex;
+    justify-content: center;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+}
+
+.auth-brand__logo {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.auth-brand__name {
+    letter-spacing: -0.01em;
+}
+
+/* Para la vista de "check email" (card centrada) */
+.auth-brand--center {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+
+@media (max-width: 400px) {
+    .auth-brand__name {
+        font-size: 1rem;
+    }
+}

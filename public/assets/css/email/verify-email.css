@@ -1,0 +1,127 @@
+:root {
+    --color-primary: #2a9d8f;
+    --color-primary-hover: #21867a;
+    --color-primary-light: #e6f4f1;
+    --color-text: #264653;
+    --color-text-muted: #6b7f8a;
+    --color-background: #f4f7f6;
+    --color-surface: #ffffff;
+    --color-border: #d9e2e0;
+    --radius: 10px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-background);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.email-wrapper {
+    background: var(--color-background);
+    padding: 32px 16px;
+}
+
+.email-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    max-width: 560px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(38, 70, 83, 0.06);
+}
+
+.email-header {
+    background: var(--color-primary);
+    padding: 24px;
+    text-align: center;
+}
+
+.email-logo {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.email-body {
+    padding: 32px 32px 24px;
+}
+
+.email-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 16px;
+    line-height: 1.3;
+}
+
+.email-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text);
+    margin: 0 0 16px;
+}
+
+.email-text--muted {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.email-text--small {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.email-button-wrapper {
+    margin: 24px 0;
+    width: 100%;
+}
+
+.email-button {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+}
+
+.email-button:hover {
+    background: var(--color-primary-hover);
+}
+
+.email-divider {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 24px 0 16px;
+}
+
+.email-link-fallback {
+    font-size: 12px;
+    color: var(--color-primary);
+    word-break: break-all;
+    background: var(--color-primary-light);
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 0;
+}
+
+.email-footer {
+    background: var(--color-background);
+    padding: 16px 24px;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+}
+
+.email-footer p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}

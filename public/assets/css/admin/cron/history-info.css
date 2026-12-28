@@ -1,0 +1,120 @@
+/* ============================================================
+   history-info.css
+   Estilos para el detalle de un historial (/admin/ver/historial/{id})
+   ============================================================ */
+
+/* ---------- Botón volver ---------- */
+.history-info__actions {
+    margin-bottom: 1rem;
+}
+
+.history-info__btn {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 0.55rem 1rem;
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.history-info__btn:hover {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
+    color: var(--color-primary-hover);
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.history-info__btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.history-info__btn:active {
+    transform: translateY(1px);
+}
+
+.history-info__btn a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* ---------- Contenedor principal ---------- */
+.history-info {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem 1.5rem;
+}
+
+/* ---------- Lista de campos ---------- */
+.history-info__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+}
+
+.history-info__item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) - 4px);
+    font-size: 0.9rem;
+    color: var(--color-text);
+    word-break: break-word;
+}
+
+.history-info__label {
+    flex: 0 0 auto;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-primary-hover);
+}
+
+/* ---------- Payload ---------- */
+.history-info__payload {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.history-info__payload-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+}
+
+.history-info__payload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.65rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .history-info {
+        padding: 1rem;
+    }
+
+    .history-info__item {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .admin_state_container {
+        display: block;
+    }
+}

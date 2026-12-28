@@ -1,0 +1,18 @@
+services:
+  worker:
+    build: .
+    restart: always
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: php /app/worker/worker.php
+
+  cron:
+    build: .
+    restart: always
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: supercronic /app/crontab

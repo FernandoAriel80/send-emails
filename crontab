@@ -1,0 +1,1 @@
+* * * * * /usr/local/bin/php /app/cron/check_schedules.php

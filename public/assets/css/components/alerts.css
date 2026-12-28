@@ -1,0 +1,167 @@
+/* ── Contenedor ─────────────────────────────────────────────── */
+.alerts-stack {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    margin: 0 0 1.25rem;
+}
+
+/* ── Alerta base ─────────────────────────────────────────────── */
+.alert {
+    --alert-bg: #eff6ff;
+    --alert-border: #bfdbfe;
+    --alert-text: #1e40af;
+    --alert-icon: #2563eb;
+
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .85rem 1rem;
+    background: var(--alert-bg);
+    border: 1px solid var(--alert-border);
+    border-left-width: 4px;
+    border-left-color: var(--alert-icon);
+    border-radius: 10px;
+    color: var(--alert-text);
+    font-size: .925rem;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+    animation: alert-in .22s ease-out both;
+}
+
+/* ── Variantes por tipo ─────────────────────────────────────── */
+.alert--success {
+    --alert-bg: #ecfdf5;
+    --alert-border: #a7f3d0;
+    --alert-text: #065f46;
+    --alert-icon: #16a34a;
+}
+
+.alert--error {
+    --alert-bg: #fef2f2;
+    --alert-border: #fecaca;
+    --alert-text: #991b1b;
+    --alert-icon: #dc2626;
+}
+
+.alert--warning {
+    --alert-bg: #fffbeb;
+    --alert-border: #fde68a;
+    --alert-text: #92400e;
+    --alert-icon: #d97706;
+}
+
+.alert--info {
+    --alert-bg: #eff6ff;
+    --alert-border: #bfdbfe;
+    --alert-text: #1e40af;
+    --alert-icon: #2563eb;
+}
+
+/* ── Icono ──────────────────────────────────────────────────── */
+.alert__icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--alert-icon);
+    margin-top: .1rem;
+}
+
+.alert__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ── Contenido ──────────────────────────────────────────────── */
+.alert__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.alert__message {
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* ── Botón cerrar ───────────────────────────────────────────── */
+.alert__close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    margin: -.125rem -.25rem 0 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--alert-text);
+    opacity: .55;
+    cursor: pointer;
+    transition: opacity .15s ease, background-color .15s ease;
+}
+
+.alert__close:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, .06);
+}
+
+.alert__close:focus-visible {
+    outline: 2px solid var(--alert-icon);
+    outline-offset: 1px;
+    opacity: 1;
+}
+
+.alert__close svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ── Animación ──────────────────────────────────────────────── */
+@keyframes alert-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Utilidad screen-reader ─────────────────────────────────── */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── Accesibilidad ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .alert {
+        animation: none;
+    }
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .alert {
+        padding: .75rem .85rem;
+        font-size: .875rem;
+    }
+
+    .alert__icon {
+        width: 1.1rem;
+        height: 1.1rem;
+    }
+}

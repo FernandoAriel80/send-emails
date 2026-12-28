@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Si el archivo o carpeta existe, servirlo directo (assets)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Si no, todo a index.php
+RewriteRule ^ index.php [QSA,L]

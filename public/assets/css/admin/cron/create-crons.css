@@ -1,0 +1,167 @@
+.create-cron-form {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.create-cron-form h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    color: #222;
+}
+
+.create-cron-form label {
+    display: block;
+    margin: 12px 0 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.create-cron-form input[type="text"],
+.create-cron-form input[type="email"],
+.create-cron-form input[type="time"],
+.create-cron-form select,
+.create-cron-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.label-input {
+    display: flex;
+    gap: 3px;
+}
+
+.create-cron-form fieldset {
+    margin: 16px 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.create-cron-form legend {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.create-cron-form fieldset label {
+    display: inline-flex;
+    align-items: center;
+    margin: 4px 12px 4px 0;
+    font-weight: normal;
+}
+
+.create-cron-form .recipient-row {
+    display: block;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.create-cron-form .recipient-row input {
+    flex: 1;
+    margin-bottom: 8px;
+}
+
+button[type="button"] {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    margin-top: 16px;
+    width: 100%;
+    padding: 10px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background: var(--color-primary-hover);
+}
+
+.admin-update-container {
+    display: flex;
+}
+
+.admin_state_container {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* ---------- Columna de acciones con múltiples botones ---------- */
+.cron-table__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.cron-table__action {
+    display: inline-flex;
+}
+
+.cron-table__form {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* Botón base (reutiliza lo que ya tienes para .cron-table tbody td button) */
+.cron-table__btn {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.82rem;
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.cron-table__btn:hover {
+    background: var(--color-primary-hover);
+}
+
+.cron-table__btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.cron-table__btn:active {
+    transform: translateY(1px);
+}
+
+/* Variante peligro (Eliminar) */
+.cron-table__btn--danger {
+    background: var(--color-danger);
+}
+
+.cron-table__btn--danger:hover {
+    background: #cf5a3d;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .admin-update-container {
+        display: block;
+    }
+}
