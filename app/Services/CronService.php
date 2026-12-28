@@ -8,6 +8,7 @@ use App\Models\EmailScheduleRecipients;
 use App\Models\EmailSchedules;
 use App\Models\JobHistory;
 use RuntimeException;
+use Utils\Date;
 use Utils\Str;
 
 class CronService
@@ -28,25 +29,47 @@ class CronService
 
         $history = [
             ...$history,
-            'payload' => Str::jsonToArray($history['payload'])
+            'payload' => Str::jsonToArray($history['payload']),
+            'created_at' => Date::toLocal($history['created_at']),
+            'processed_at' => Date::toLocal($history['processed_at'])
         ];
 
         return $history;
     }
-    public function getAllStories()
+
+    public function getLastStories()
     {
-        $stories = $this->jobHistory->all();
+        $stories = $this->jobHistory->orderBy('created_at', 'DESC')->limit(5)->get();
 
         $payload = [];
 
         foreach ($stories as $value) {
             $payload[] = [
                 ...$value,
-                'payload' => Str::jsonToArray($value['payload'])
+                'payload' => Str::jsonToArray($value['payload']),
+                'created_at' => Date::toLocal($value['created_at']),
+                'processed_at' => Date::toLocal($value['processed_at'])
             ];
         }
 
         return $payload ? $payload : [];
+    }
+    public function getAllStories($page)
+    {
+        $stories = $this->jobHistory->orderBy('created_at', 'DESC')->paginate($page, 15);
+
+        $payload = [];
+
+        foreach ($stories['data'] as $value) {
+            $payload[] = [
+                ...$value,
+                'payload' => Str::jsonToArray($value['payload'])
+            ];
+        }
+
+        $stories['data'] = $payload;
+
+        return $stories ? $stories : [];
     }
 
     public function deleteEmail($id)
@@ -56,13 +79,37 @@ class CronService
             throw new RuntimeException('Error al eliminar correo.');
         return $deleted;
     }
-    public function getAllSchedules()
+
+    public function getLastSchedules()
     {
 
-        $schedules = $this->emailSchedules->all();
+        $schedules = $this->emailSchedules->orderBy('created_at', 'DESC')->limit(5)->get();
+        $payload = [];
 
+        foreach ($schedules as $value) {
+            $payload[] = [
+                ...$value,
+                'last_run_date' => Date::toLocal($value['last_run_date'], 'd/m/Y'),
+                'created_at' => Date::toLocal($value['created_at'])
+            ];
+        }
 
-        $schedules = $this->emailSchedules->attachHasMany($schedules, 'email_schedule_recipients', 'schedule_id', 'emails');
+        return $payload ? $payload : [];
+    }
+    public function getAllSchedules($page)
+    {
+        $schedules = $this->emailSchedules->orderBy('created_at', 'DESC')->paginate($page, 15);
+
+        $payload = [];
+
+        foreach ($schedules['data'] as $value) {
+            $payload[] = [
+                ...$value,
+                'payload' => Str::jsonToArray($value['payload'])
+            ];
+        }
+
+        $schedules['data'] = $payload;
 
         return $schedules ? $schedules : [];
     }

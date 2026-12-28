@@ -47,6 +47,7 @@ foreach ($schedules as $s) {
                 'recipient_id' => (int) $r['id'],
                 'recipient_email' => $r['email'],
                 'recipient_name' => $r['name'] ?? '',
+                'send_time' => $s['send_time']
             ]);
 
             $jobModel->create([

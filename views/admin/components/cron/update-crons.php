@@ -29,8 +29,8 @@ $daysName = [
         <section class="admin__content">
             <div class="admin__panel" id="panel-general" data-admin-panel="general">
 
-                <h2 class="admin__section-title">Crear tareas programadas</h2>
-                <p class="admin__section-desc">Crear tareas programadas en el sistema.</p>
+                <h2 class="admin__section-title">Actualizar tarea programada</h2>
+                <p class="admin__section-desc">Actualizar tarea programadas en el sistema.</p>
                 <div class="admin_state_container">
                     <div>
                         <span>Estado: <?= $schedule['is_active'] == 1 ? 'Activo' : 'Desactivado' ?></span>
@@ -146,9 +146,6 @@ $daysName = [
                                                     <td><?= e($value['name']) ?></td>
                                                     <td><?= e($value['email']) ?></td>
                                                     <td class="cron-table__actions">
-                                                        <div class="cron-table__action">
-                                                            <button type="button" class="cron-table__btn">Actualizar</button>
-                                                        </div>
                                                         <div class="cron-table__action">
                                                             <form
                                                                 action="<?= e('/admin/eliminar/tarea/activar/' . $value['id']) ?>"

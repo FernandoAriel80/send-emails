@@ -59,8 +59,7 @@ class Date
      */
     public static function toLocal(string $dbDate, string $format = 'd/m/Y H:i'): string
     {
-        $dt = $dt = DateTime::createFromFormat('Y-m-d H:i:s', $dbDate, new DateTimeZone('UTC'));
-
+        $dt = new DateTime($dbDate, new DateTimeZone('UTC'));
         return $dt->setTimezone(new DateTimeZone('America/Argentina/Buenos_Aires'))->format($format);
     }
 

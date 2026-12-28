@@ -22,8 +22,8 @@ class CronController extends Controller
     {
         try {
 
-            $schedules = $this->cronService->getAllSchedules();
-            $stories = $this->cronService->getAllStories();
+            $schedules = $this->cronService->getLastSchedules();
+            $stories = $this->cronService->getLastStories();
 
             return $this->view('admin/crons-panel', [
                 'schedules' => $schedules,
@@ -39,6 +39,42 @@ class CronController extends Controller
         }
     }
 
+    public function showSchedules()
+    {
+        try {
+            $page = (int) $_GET['page'] ?? 1;
+            $schedules = $this->cronService->getAllSchedules($page);
+
+            return $this->view('admin/components/cron/all-schedules', [
+                'schedules' => $schedules
+            ]);
+        } catch (RuntimeException $e) {
+            return $this->backWith([
+                'message' => [
+                    'error' => $e->getMessage()
+                ]
+            ]);
+        }
+    }
+    public function showStories()
+    {
+        try {
+
+            $page = (int) $_GET['page'] ?? 1;
+            $stories = $this->cronService->getAllStories($page);
+
+            return $this->view('admin/components/cron/all-stories', [
+                'stories' => $stories
+            ]);
+
+        } catch (RuntimeException $e) {
+            return $this->backWith([
+                'message' => [
+                    'error' => $e->getMessage()
+                ]
+            ]);
+        }
+    }
     public function showCreate()
     {
         return $this->view('admin/components/cron/create-crons');

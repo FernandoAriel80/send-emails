@@ -49,11 +49,11 @@ Router::get('/inicia-sesion', function () use ($authController) {
     return $authController->loginShow();
 });
 Router::post('/inicia-sesion', fn() => $authController->login());
-Router::get('/registrarse', function () use ($authController) {
+/* Router::get('/registrarse', function () use ($authController) {
     GuestMiddleware::handle();
     return $authController->registerShow();
 });
-Router::post('/registrarse', fn() => $authController->register()); 
+Router::post('/registrarse', fn() => $authController->register());  */
 Router::get('/:userEmail/verificar-correo', function ($userEmail) use ($authController) {
     GuestMiddleware::handle();
     return $authController->verificadorShow($userEmail);
@@ -225,6 +225,17 @@ Router::post('admin/actualizar/tarea/:id', function ($id) use ($userModel, $cron
 Router::get('admin/ver/historial/:id', function ($id) use ($userModel, $cronController) {
     RoleMiddleware::handle($userModel, ['owner', 'admin']);
     return $cronController->showHistory($id);
+});
+
+
+Router::get('admin/tareas/todas-las-tareas', function () use ($userModel, $cronController) {
+    RoleMiddleware::handle($userModel, ['owner', 'admin']);
+    return $cronController->showSchedules();
+});
+
+Router::get('admin/tareas/todo-el-historial', function () use ($userModel, $cronController) {
+    RoleMiddleware::handle($userModel, ['owner', 'admin']);
+    return $cronController->showStories();
 });
 
 Router::dispatch('views/errors/404');
