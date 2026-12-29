@@ -6,6 +6,8 @@ services:
       TZ: America/Argentina/Buenos_Aires
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    volumes:
+      - ./views/email/templates:/app/views/email/templates
     command: php /app/worker/worker.php
 
   cron:

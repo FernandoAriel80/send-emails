@@ -14,14 +14,14 @@ class Controller
     }
 
 
-    protected function view(string $path, array $data = [])
+    protected function view(string $path, array $data = [], string $extension = 'php')
     {
 
         if (!empty($data)) {
             extract($data, EXTR_SKIP);
         }
 
-        $path = dirname(__DIR__, 1) . "/views/{$path}.php";
+        $path = dirname(__DIR__, 1) . "/views/{$path}.{$extension}";
 
         if (file_exists($path)) {
             ob_start();

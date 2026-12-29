@@ -100,6 +100,13 @@ if (!function_exists('backWith')) {
     }
 }
 
+if (!function_exists('backUrl')) {
+    function backUrl()
+    {
+        return $_SERVER['HTTP_REFERER'];
+    }
+}
+
 
 if (!function_exists('view')) {
     function view(string $path, array $datas = [])

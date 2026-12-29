@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Middlewares\CsrfMiddleware;
 use App\Services\CronService;
+use App\Services\TemplateService;
 use RuntimeException;
 use Utils\Controller;
 use Utils\Validator;
@@ -14,9 +15,8 @@ use Utils\ValidatorException;
 class CronController extends Controller
 {
 
-    public function __construct(private CronService $cronService)
+    public function __construct(private CronService $cronService, private TemplateService $templateService)
     {
-
     }
     public function index()
     {
@@ -77,7 +77,19 @@ class CronController extends Controller
     }
     public function showCreate()
     {
-        return $this->view('admin/components/cron/create-crons');
+        try {
+            $templates = $this->templateService->listCustomTemplates();
+
+            return $this->view('admin/components/cron/create-crons', [
+                'templates' => $templates
+            ]);
+        } catch (RuntimeException $e) {
+            return $this->backWith([
+                'message' => [
+                    'error' => $e->getMessage()
+                ]
+            ]);
+        }
     }
 
     public function showUpdate($id)
@@ -146,7 +158,8 @@ class CronController extends Controller
         try {
             $dataForm = [
                 'subject' => trim($_POST['subject'] ?? ''),
-                'body' => trim($_POST['body'] ?? 'body'),
+                'template' => $_POST['template'] ?? 'default',
+                'body' => $_POST['template'] == 'default' ? trim($_POST['body']) : null,
                 'send_time' => trim($_POST['send_time'] ?? ''),
                 'days_of_week' => $_POST['days'] ?? [],
             ];
@@ -254,7 +267,6 @@ class CronController extends Controller
                 'days_of_week' => $_POST['days'] ?? [],
             ];
 
-            //stop($dataForm);
             $this->validate('createSchedules', $dataForm);
 
 
@@ -273,6 +285,8 @@ class CronController extends Controller
             ]);
         }
     }
+
+
     private function validate(string $type, $data)
     {
 
@@ -285,6 +299,12 @@ class CronController extends Controller
                     case 'subject':
                         if (!Validator::required($value)) {
                             $errors[$key] = 'El asunto es requerido.';
+                        }
+                        break;
+
+                    case 'body':
+                        if (!Validator::required($value) && Validator::same($data['template'], 'default')) {
+                            $errors[$key] = 'La descripción es requerido.';
                         }
                         break;
 

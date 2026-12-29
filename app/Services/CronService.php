@@ -89,7 +89,7 @@ class CronService
         foreach ($schedules as $value) {
             $payload[] = [
                 ...$value,
-                'last_run_date' => Date::toLocal($value['last_run_date'], 'd/m/Y'),
+                //'last_run_date' => Date::toLocal($value['last_run_date'], 'd/m/Y'),
                 'created_at' => Date::toLocal($value['created_at'])
             ];
         }
@@ -202,7 +202,8 @@ class CronService
             ...$data,
             'name' => $schedule_name,
             'days_of_week' => implode(',', $data['days_of_week']),
-            'template' => 'love-message',
+            'template' => $data['template'],
+            'body' => $data['body'],
             'send_time' => $data['send_time'] . ':00',
             'is_active' => 0
         ];

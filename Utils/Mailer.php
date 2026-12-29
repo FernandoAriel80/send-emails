@@ -28,8 +28,8 @@ class Mailer
         string $viewPath,
         array $viewData = []
     ): bool {
-        error_log("Mailer::send() iniciando envío a {$toEmail} via {$this->config['host']}:{$this->config['port']}");
-        error_log("Mailer: From real = " . $this->config['from_address'] . " | FromName = " . $this->config['from_name']);
+        //error_log("Mailer::send() iniciando envío a {$toEmail} via {$this->config['host']}:{$this->config['port']}");
+        //error_log("Mailer: From real = " . $this->config['from_address'] . " | FromName = " . $this->config['from_name']);
 
         $html = $this->render($viewPath, $viewData);
 
@@ -83,12 +83,12 @@ class Mailer
 
             $result = $mail->send();
 
-            error_log("Mailer::send() resultado: " . var_export($result, true));
+            //error_log("Mailer::send() resultado: " . var_export($result, true));
 
             return $result;
 
         } catch (Exception $e) {
-            error_log("Mailer error: {$mail->ErrorInfo}");
+            //error_log("Mailer error: {$mail->ErrorInfo}");
             return false;
         }
     }
