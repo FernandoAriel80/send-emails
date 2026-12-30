@@ -16,11 +16,14 @@
         <section class="admin__content">
             <div class="admin__panel" id="panel-general" data-admin-panel="general">
 
-                <h2 class="admin__section-title">Crear tareas programadas</h2>
-                <p class="admin__section-desc">Crear tareas programadas en el sistema.</p>
+                <h2 class="admin__section-title">Correo programados</h2>
+                <p class="admin__section-desc">Correo programados en el sistema.</p>
+                <div>
+                    <a href="<?= backUrl() ?>"><button type="button">Volver</button></a>
+                </div>
                 <div class="create-container">
                     <div class="create-cron-form">
-                        <h2>Nueva tarea de correo</h2>
+                        <h2>Nuevo cronograma de correo</h2>
 
                         <form action="/admin/crear/tarea" method="POST" novalidate>
 
@@ -143,16 +146,6 @@
                 </div>
 
                 <script>
-                    /*    document.getElementById('add-recipient').addEventListener('click', function () {
-                           const container = document.getElementById('recipients-container');
-                           const row = document.createElement('div');
-                           row.className = 'recipient-row';
-                           row.innerHTML = `
-           <input type="email" name="recipients[]" placeholder="correo@ejemplo.com" required>
-           <input type="text" name="recipient_names[]" placeholder="Nombre (opcional)">
-       `;
-                           container.appendChild(row);
-                       }); */
 
                     document.getElementById('template').addEventListener('change', (e) => {
                         const bodyElement = document.getElementById('body-element');

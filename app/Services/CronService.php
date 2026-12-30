@@ -173,7 +173,8 @@ class CronService
             $paylaod = [
                 ...$data,
                 'days_of_week' => $newDaysStr,
-                'template' => 'love-message',
+                'template' => $data['template'],
+                'body' => $data['body'],
                 'send_time' => $newTimeNormalized,
                 'last_run_date' => null
             ];
@@ -182,7 +183,8 @@ class CronService
             $paylaod = [
                 ...$data,
                 'days_of_week' => $newDaysStr,
-                'template' => 'love-message',
+                'template' => $data['template'],
+                'body' => $data['body'],
                 'send_time' => $newTimeNormalized,
             ];
         }
@@ -226,7 +228,6 @@ class CronService
             'email' => $data['recipient']
         ];
 
-        //stop($paylaod);
         $created = $this->emailScheduleRecipients->create($paylaod);
         if ($created == false)
             throw new RuntimeException('Error al crear el correo del cronograma.');

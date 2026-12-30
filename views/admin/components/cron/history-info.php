@@ -25,8 +25,8 @@ $statusSend = [
 
                 <h2 class="admin__section-title">Info de correo programadas</h2>
                 <p class="admin__section-desc">Info de correo programadas en el sistema.</p>
-                <div class="history-info__actions">
-                    <a class="history-info__btn" href="<?= e('/admin/tareas') ?>">Volver</a>
+                <div>
+                    <a href="<?= backUrl() ?>"><button type="button">Volver</button></a>
                 </div>
                 <div class="admin_state_container history-info">
 

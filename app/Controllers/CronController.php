@@ -97,9 +97,11 @@ class CronController extends Controller
         try {
 
             $schedule = $this->cronService->getScheduleById($id);
+            $templates = $this->templateService->listCustomTemplates();
 
             return $this->view('admin/components/cron/update-crons', [
-                'schedule' => $schedule
+                'schedule' => $schedule,
+                'templates' => $templates
             ]);
 
         } catch (RuntimeException $e) {
@@ -262,7 +264,8 @@ class CronController extends Controller
         try {
             $dataForm = [
                 'subject' => trim($_POST['subject'] ?? ''),
-                'body' => trim($_POST['body'] ?? 'body'),
+                'template' => $_POST['template'] ?? 'default',
+                'body' => $_POST['template'] == 'default' ? trim($_POST['body']) : null,
                 'send_time' => substr(trim($_POST['send_time'] ?? ''), 0, 5),
                 'days_of_week' => $_POST['days'] ?? [],
             ];
