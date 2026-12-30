@@ -145,6 +145,18 @@ class Str
         return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
     }
 
+    /**
+     * Sanitiza el nombre de un archivo (sin extensión)
+     * dejando solo caracteres alfanuméricos, guion y guion bajo.
+     *
+     * @param string $field Nombre del campo en $_FILES.
+     * @return string El nombre sanitizado.
+     */
+    public static function sanitizeFileName(string $field): string
+    {
+        $baseName = pathinfo($_FILES[$field]['name'], PATHINFO_FILENAME);
+        return preg_replace('/[^a-zA-Z0-9_-]+/', '_', $baseName);
+    }
 
     /**
      * Enmascara parte de un string (útil para emails, tarjetas, etc.).

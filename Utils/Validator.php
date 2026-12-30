@@ -886,6 +886,25 @@ class Validator
     }
 
     /**
+     * Sanitiza el nombre de un archivo (sin extensión)
+     * dejando solo caracteres alfanuméricos, guion y guion bajo.
+     *
+     * @param string $field Nombre del campo en $_FILES.
+     * @return string|null El nombre seguro, o null si es inválido.
+     */
+    public static function fileSafeName(string $field): ?string
+    {
+        if (!self::file($field)) {
+            return null;
+        }
+
+        $baseName = pathinfo($_FILES[$field]['name'], PATHINFO_FILENAME);
+        $safeName = preg_replace('/[^a-zA-Z0-9_-]/', '', $baseName);
+
+        return ($safeName === '') ? null : $safeName;
+    }
+
+    /**
      * Valida que las dimensiones de una imagen respeten los límites establecidos.
      *
      * Obtiene el ancho y el alto del archivo y comprueba las restricciones

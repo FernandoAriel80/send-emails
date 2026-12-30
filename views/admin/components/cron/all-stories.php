@@ -33,10 +33,10 @@ $statusSend = [
         <section class="admin__content">
             <div class="admin__panel" id="panel-general" data-admin-panel="general">
 
-                <h2 class="admin__section-title">Historial de tareas programadas</h2>
-                <p class="admin__section-desc">Historial de tareas programadas en el sistema.</p>
+                <h2 class="admin__section-title">Historial de correos programados</h2>
+                <p class="admin__section-desc">Historial de correos programados en el sistema.</p>
                 <div>
-                    <a class="history-info__btn" href="<?= url('admin/crear/tarea') ?>">Crear tarea</a>
+                    <a class="history-info__btn" href="<?= url('admin/crear/tarea') ?>">Crear</a>
                 </div>
                 <div>
                     <?php if (!empty($stories['data'])): ?>

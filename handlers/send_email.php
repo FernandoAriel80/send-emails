@@ -9,7 +9,7 @@ use Utils\Mailer;
 
 function handleSendEmail(array $payload, EmailSchedules $emailSchedules): void
 {
-    error_log("handleSendEmail: procesando schedule {$payload['schedule_id']} para {$payload['recipient_email']}");
+    //error_log("handleSendEmail: procesando schedule {$payload['schedule_id']} para {$payload['recipient_email']}");
 
     // Obtener schedule
     $schedule = $emailSchedules->find($payload['schedule_id']);
@@ -31,16 +31,24 @@ function handleSendEmail(array $payload, EmailSchedules $emailSchedules): void
     $mailer = new Mailer($config);
 
     $data = [
-        'recipient_name' => $payload['recipient_name'] ?? '',
-        'recipient_email' => $payload['recipient_email'],
-        'schedule_name' => $schedule['name'],
-        'subject' => $schedule['subject'],
+        'body' => $schedule['body']
     ];
 
     $template = $schedule['template'];
-    $file = __DIR__ . "/../views/email/{$template}.php";
+    //$file = __DIR__ . "/../views/email/{$template}.php";
+    $customFile = __DIR__ . "/../views/email/templates/{$template}.html";
+    $codeFile = __DIR__ . "/../views/email/templates/{$template}.php";
 
-    error_log("handleSendEmail: usando template {$file}, host {$config['host']}:{$config['port']}");
+    $file = '';
+
+    $file = ($template === 'default') ? $codeFile : $customFile;
+
+    error_log("[EMAIL] Plantilla seleccionada: {$file}");
+
+    if (!is_file($file)) {
+        throw new Exception("No existe la plantilla: {$file}");
+    }
+    //error_log("handleSendEmail: usando template {$file}, host {$config['host']}:{$config['port']}");
 
     $sent = $mailer->send(
         toEmail: $payload['recipient_email'],
@@ -50,7 +58,7 @@ function handleSendEmail(array $payload, EmailSchedules $emailSchedules): void
         viewData: $data
     );
 
-    error_log("handleSendEmail: Mailer::send() retornó " . var_export($sent, true));
+    //error_log("handleSendEmail: Mailer::send() retornó " . var_export($sent, true));
 
     if (!$sent) {
         throw new Exception("Mailer::send() falló para {$payload['recipient_email']}");

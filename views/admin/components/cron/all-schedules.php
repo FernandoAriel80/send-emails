@@ -33,10 +33,10 @@ $statusSend = [
         <section class="admin__content">
             <div class="admin__panel" id="panel-general" data-admin-panel="general">
 
-                <h2 class="admin__section-title">Tareas programadas</h2>
-                <p class="admin__section-desc">Tareas programadas en el sistema.</p>
+                <h2 class="admin__section-title">Correo programados</h2>
+                <p class="admin__section-desc">Correo programados en el sistema.</p>
                 <div>
-                    <a class="history-info__btn" href="<?= url('admin/crear/tarea') ?>">Crear tarea</a>
+                    <a class="history-info__btn" href="<?= url('admin/crear/tarea') ?>">Crear</a>
 
                     <?php if (!empty($schedules['data'])): ?>
                         <div class="cron-table-wrap">

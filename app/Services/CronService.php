@@ -89,7 +89,7 @@ class CronService
         foreach ($schedules as $value) {
             $payload[] = [
                 ...$value,
-                'last_run_date' => Date::toLocal($value['last_run_date'], 'd/m/Y'),
+                //'last_run_date' => Date::toLocal($value['last_run_date'], 'd/m/Y'),
                 'created_at' => Date::toLocal($value['created_at'])
             ];
         }
@@ -173,7 +173,8 @@ class CronService
             $paylaod = [
                 ...$data,
                 'days_of_week' => $newDaysStr,
-                'template' => 'love-message',
+                'template' => $data['template'],
+                'body' => $data['body'],
                 'send_time' => $newTimeNormalized,
                 'last_run_date' => null
             ];
@@ -182,7 +183,8 @@ class CronService
             $paylaod = [
                 ...$data,
                 'days_of_week' => $newDaysStr,
-                'template' => 'love-message',
+                'template' => $data['template'],
+                'body' => $data['body'],
                 'send_time' => $newTimeNormalized,
             ];
         }
@@ -202,7 +204,8 @@ class CronService
             ...$data,
             'name' => $schedule_name,
             'days_of_week' => implode(',', $data['days_of_week']),
-            'template' => 'love-message',
+            'template' => $data['template'],
+            'body' => $data['body'],
             'send_time' => $data['send_time'] . ':00',
             'is_active' => 0
         ];
@@ -225,7 +228,6 @@ class CronService
             'email' => $data['recipient']
         ];
 
-        //stop($paylaod);
         $created = $this->emailScheduleRecipients->create($paylaod);
         if ($created == false)
             throw new RuntimeException('Error al crear el correo del cronograma.');

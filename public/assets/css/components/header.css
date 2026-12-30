@@ -59,7 +59,8 @@
     flex-direction: column;
     justify-content: space-between;
     transition: border-color var(--transition);
-    z-index: 102; /* siempre por encima del nav */
+    z-index: 102;
+    /* siempre por encima del nav */
     flex-shrink: 0;
 }
 
@@ -314,6 +315,13 @@
     font: inherit;
     cursor: pointer;
     text-align: left;
+    color: var(--color-text);
+}
+
+
+.site-header__logout-form .site-header__dropdown-item:hover {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
 }
 
 /* ============================================
@@ -346,7 +354,7 @@
 
 /* ---- Tablet / móvil: activamos menú hamburguesa ---- */
 @media (max-width: 900px) {
-    
+
     .site-header__toggle {
         display: flex;
         order: 3;
@@ -374,9 +382,11 @@
         transform: translateX(100%);
         transition: transform var(--transition);
         overflow-y: auto;
-        -webkit-overflow-scrolling: touch; /* scroll suave iOS */
+        -webkit-overflow-scrolling: touch;
+        /* scroll suave iOS */
         margin-left: 0;
-        z-index: 101; /* por encima del contenido, debajo del toggle */
+        z-index: 101;
+        /* por encima del contenido, debajo del toggle */
     }
 
     .site-header__nav.is-open {
@@ -412,7 +422,8 @@
     /* ---- Usuario dentro del menú móvil ---- */
     .site-header__user {
         width: 100%;
-        position: static; /* evita que el dropdown herede un contexto raro */
+        position: static;
+        /* evita que el dropdown herede un contexto raro */
     }
 
     .site-header__user-btn {
@@ -440,8 +451,10 @@
         background: var(--color-primary-light);
         margin-top: 8px;
         display: none;
-        max-height: none;   /* ✅ que no se recorte */
-        overflow: visible;  /* ✅ que no se recorte */
+        max-height: none;
+        /* ✅ que no se recorte */
+        overflow: visible;
+        /* ✅ que no se recorte */
         z-index: auto;
     }
 

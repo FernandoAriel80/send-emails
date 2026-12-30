@@ -6,6 +6,7 @@ use App\Controllers\AdminController;
 use App\Controllers\CronController;
 use App\Controllers\HomeController;
 use App\Controllers\ProfileController;
+use App\Controllers\TemplateController;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\GuestMiddleware;
 use App\Middlewares\RoleMiddleware;
@@ -15,6 +16,7 @@ use App\Models\JobHistory;
 use App\Models\User;
 use App\Services\CronService;
 use App\Services\ProfileService;
+use App\Services\TemplateService;
 use App\Services\UserService;
 use Utils\Database;
 use Utils\Router;
@@ -30,12 +32,14 @@ $authService = new AuthService($userModel);
 $profileService = new ProfileService($userModel);
 $userService = new UserService($userModel);
 $cronService = new CronService($emailSchedulesModel, $emailScheduleRecipientsModel, $jobHistoryModel);
+$templateService = new TemplateService();
 
 $homeController = new HomeController();
 $authController = new AuthController($authService, $pdo);
 $profileController = new ProfileController($profileService);
 $adminController = new AdminController($userService);
-$cronController = new CronController($cronService);
+$cronController = new CronController($cronService, $templateService);
+$templateCrontroller = new TemplateController($templateService);
 
 
 Router::get('/', function () use ($homeController, $userModel) {
@@ -238,4 +242,23 @@ Router::get('admin/tareas/todo-el-historial', function () use ($userModel, $cron
     return $cronController->showStories();
 });
 
+Router::post('admin/tareas/save-template', function () use ($userModel, $templateCrontroller) {
+    RoleMiddleware::handle($userModel, ['owner', 'admin']);
+    return $templateCrontroller->saveTemplate();
+});
+
+Router::post('admin/tareas/delete-template/:name', function ($name) use ($userModel, $templateCrontroller) {
+    RoleMiddleware::handle($userModel, ['owner', 'admin']);
+    return $templateCrontroller->deleteTemplate($name);
+});
+
+Router::get('admin/ver/plantilla/:template', function ($template) use ($userModel, $templateCrontroller) {
+    RoleMiddleware::handle($userModel, ['owner', 'admin']);
+    return $templateCrontroller->showTemplate($template);
+});
+
+Router::get('admin/pre-vista/plantilla/:template', function ($template) use ($userModel, $templateCrontroller) {
+    RoleMiddleware::handle($userModel, ['owner', 'admin']);
+    return $templateCrontroller->showPreViewTemplate($template);
+});
 Router::dispatch('views/errors/404');
